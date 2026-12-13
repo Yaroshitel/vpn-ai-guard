@@ -52,6 +52,7 @@ namespace VpnAiGuard
                     new AppRule("ChatGPT", true),
                     new AppRule("Windsurf", true),
                     new AppRule("Perplexity", true),
+                    new AppRule("DummyAiApp", true),
                     new AppRule("Copilot", false),
                     new AppRule("ollama", false),
                     new AppRule("LM Studio", false)
@@ -140,6 +141,19 @@ namespace VpnAiGuard
         {
             var def = GuardConfig.CreateDefault();
             if (cfg.AiApps == null) cfg.AiApps = def.AiApps;
+            bool hasDummy = false;
+            foreach (var r in cfg.AiApps)
+            {
+                if (r != null && string.Equals(r.ProcessName, "DummyAiApp", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasDummy = true;
+                    break;
+                }
+            }
+            if (!hasDummy)
+            {
+                cfg.AiApps.Add(new AppRule("DummyAiApp", true));
+            }
             if (cfg.NodeCliKeywords == null) cfg.NodeCliKeywords = def.NodeCliKeywords;
             if (cfg.VpnIncludeKeywords == null || cfg.VpnIncludeKeywords.Count == 0) cfg.VpnIncludeKeywords = def.VpnIncludeKeywords;
             if (cfg.VpnExcludeKeywords == null) cfg.VpnExcludeKeywords = def.VpnExcludeKeywords;
